@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Ledger Radar — value if launched × token-record odds</title>
+<link rel="stylesheet" href="app.css"></head>
+<body>
+<header>
+  <div class="brand"><span class="mark"></span><div>
+    <h1>LEDGER RADAR</h1>
+    <p class="sub">Expected value = value-if-launched × token-record odds. Every cover number is measured on held-out folds, not asserted.</p>
+  </div></div>
+  <div id="cover" class="cover"></div>
+  <div id="integrity" class="integrity"></div>
+</header>
+<section id="method" class="method"></section>
+<div class="controls">
+  <input id="q" type="search" placeholder="Search protocol or slug">
+  <select id="cat"></select>
+  <select id="scope">
+    <option value="all">All pre-token</option>
+    <option value="watch">Watchlist only</option>
+    <option value="big">TVL ≥ $50M</option>
+  </select>
+  <select id="sort">
+    <option value="implied_value_usd">Sort: expected value</option>
+    <option value="value_if_launched_usd">Sort: value if launched</option>
+    <option value="token_record_odds">Sort: odds</option>
+    <option value="tvl_usd">Sort: TVL</option>
+    <option value="age_days">Sort: age</option>
+  </select>
+  <span id="count"></span>
+</div>
+<main>
+  <table><thead><tr>
+    <th>#</th><th>Protocol</th><th>Category</th><th class="n">TVL</th><th class="n">7d</th>
+    <th class="n">Age</th><th class="n">Value if launched</th><th class="n">Odds</th>
+    <th class="n">Expected</th><th class="n">Cat ×TVL (peers)</th>
+  </tr></thead><tbody id="rows"></tbody></table>
+  <aside id="detail"></aside>
+</main>
+<footer>Odds = P(protocol records a token | TVL, age, chains, 7d growth) fitted on the sealed snapshot.
+It is a record-odds model, not a launch-date prediction. A protocol listed here records no token on
+DefiLlama; that is not proof it has none. Farming costs gas and can lose money; size accordingly.</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body></html>
